@@ -1,0 +1,17 @@
+CREATE SEQUENCE SEQ_DEVICE_TYPE_ID
+    START WITH 1
+    INCREMENT BY 1;
+
+CREATE TABLE T_DIM_METERING_DEVICE_TYPE (
+    Device_Type_id Int PRIMARY KEY DEFAULT nextval('SEQ_DEVICE_TYPE_ID'),
+	Device_Type Varchar NOT NULL
+);
+
+ALTER SEQUENCE SEQ_DEVICE_TYPE_ID OWNED BY T_DIM_METERING_DEVICE_TYPE.Device_Type_id;
+
+
+INSERT INTO T_DIM_METERING_DEVICE_TYPE(Device_Type)
+VALUES ('Cold Water Meter'),
+	   ('Hot Water Meter'),
+	   ('Electricity Meter'),
+	   ('Gas Meter');
