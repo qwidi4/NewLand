@@ -14,9 +14,11 @@ BEGIN
     FOR v_installation IN
         SELECT
             Device_installation_id,
-            Initial_value
-        FROM T_DEVICE_INSTALLATION
+            GREATEST(Initial_value, MAX(reading_value)) AS Initial_value
+        FROM T_DEVICE_INSTALLATION t
+        LEFT JOIN FCT_DEVICE_READINGS f ON t.Device_installation_id = f.installation_id
         WHERE End_date IS NULL
+        GROUP BY Device_installation_id
     LOOP
 
         v_current_value := v_installation.Initial_value;

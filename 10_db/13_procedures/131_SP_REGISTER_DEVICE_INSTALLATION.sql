@@ -55,7 +55,12 @@ BEGIN
             p_location_id,
             p_device_type_id,
             0.000,
-            CURRENT_DATE,
+            (SELECT COALESCE(MAX(End_date) + 1, CURRENT_DATE) 
+                                                FROM T_DEVICE_INSTALLATION
+                                                WHERE location_id = p_location_id
+                                                  AND Device_Type_id = p_device_type_id
+                                                  AND End_date IS NOT NULL
+                                                  ),
             NULL
         );
 
@@ -87,20 +92,27 @@ BEGIN
     -- Если показаний нет
     IF v_last_reading_date IS NULL THEN
 
-        v_calculated_initial_value :=
-            v_current_inst.Initial_value;
+    v_calculated_initial_value :=
+        v_current_inst.Initial_value;
 
-        v_new_start_date :=
-            CURRENT_DATE;
+    SELECT COALESCE(
+               MAX(End_date) + 1,
+               CURRENT_DATE
+           )
+    INTO v_new_start_date
+    FROM T_DEVICE_INSTALLATION
+    WHERE location_id = p_location_id
+      AND Device_Type_id = p_device_type_id
+      AND End_date IS NOT NULL;
 
     ELSE
-
+    
         v_calculated_initial_value :=
             v_last_reading;
-
+    
         v_new_start_date :=
             v_last_reading_date + 1;
-
+    
     END IF;
 
     -- Закрываем предыдущую установку

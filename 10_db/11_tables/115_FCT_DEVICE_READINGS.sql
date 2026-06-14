@@ -7,7 +7,7 @@ CREATE TABLE FCT_DEVICE_READINGS (
     installation_id INT REFERENCES T_DEVICE_INSTALLATION(Device_installation_id) ON DELETE CASCADE,
     reading_date DATE NOT NULL,
     reading_value NUMERIC(12, 3) NOT NULL,
-    PRIMARY KEY (Device_reading_id, reading_date) 
+    PRIMARY KEY (installation_id, reading_date) 
 ) PARTITION BY RANGE (reading_date);
 
 CREATE TABLE FCT_DEVICE_READINGS_2026_01
