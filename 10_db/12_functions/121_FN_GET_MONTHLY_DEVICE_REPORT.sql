@@ -39,9 +39,9 @@ BEGIN
             ai.Device_installation_id,
             CASE
                 WHEN month_install = v_month_start
-                    THEN 0.000
+                    THEN Initial_value
                 ELSE COALESCE(
-                    (SELECT r.reading_value FROM FCT_DEVICE_READINGS r
+                    (SELECT r.reading_value FROM VW_DEVICE_READINGS r
                       WHERE r.installation_id = ai.Device_installation_id
                             AND r.reading_date >= ai.search_start
                       ORDER BY r.reading_date LIMIT 1),
@@ -49,7 +49,7 @@ BEGIN
                 )
             END AS first_reading,
             COALESCE(
-                (SELECT r.reading_value FROM FCT_DEVICE_READINGS r 
+                (SELECT r.reading_value FROM VW_DEVICE_READINGS r 
                  WHERE r.installation_id = ai.Device_installation_id AND r.reading_date <= ai.search_end
                  ORDER BY r.reading_date DESC LIMIT 1),
                 ai.Initial_value

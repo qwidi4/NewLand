@@ -16,7 +16,7 @@ BEGIN
             Device_installation_id,
             GREATEST(Initial_value, MAX(reading_value)) AS Initial_value
         FROM T_DEVICE_INSTALLATION t
-        LEFT JOIN FCT_DEVICE_READINGS f ON t.Device_installation_id = f.installation_id
+        LEFT JOIN VW_DEVICE_READINGS f ON t.Device_installation_id = f.installation_id
         WHERE End_date IS NULL
         GROUP BY Device_installation_id
     LOOP

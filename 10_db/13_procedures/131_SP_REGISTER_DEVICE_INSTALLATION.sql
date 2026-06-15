@@ -83,7 +83,7 @@ BEGIN
     INTO
         v_last_reading,
         v_last_reading_date
-    FROM FCT_DEVICE_READINGS
+    FROM VW_DEVICE_READINGS
     WHERE installation_id = v_current_inst.Device_installation_id
     ORDER BY reading_date DESC,
              Device_reading_id DESC
