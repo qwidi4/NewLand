@@ -1,0 +1,28 @@
+CREATE SEQUENCE SEQ_Device_reading_id
+    START WITH 1
+    INCREMENT BY 1;
+
+CREATE TABLE FCT_DEVICE_READINGS (
+    Device_reading_id Int DEFAULT nextval('SEQ_Device_reading_id'),
+    installation_id INT REFERENCES T_DEVICE_INSTALLATION(Device_installation_id) ON DELETE CASCADE,
+    reading_date DATE NOT NULL,
+    reading_value NUMERIC(12, 3) NOT NULL,
+    PRIMARY KEY (installation_id, reading_date) 
+) PARTITION BY RANGE (reading_date);
+
+CREATE INDEX IX_FCT_READINGS_INSTALL_DATE
+ON FCT_DEVICE_READINGS
+(
+    installation_id,
+    reading_date
+);
+
+CREATE TABLE FCT_DEVICE_READINGS_2026_01
+PARTITION OF FCT_DEVICE_READINGS
+FOR VALUES FROM ('2026-01-01') TO ('2026-02-01');
+
+CREATE TABLE FCT_DEVICE_READINGS_ARCHIVE
+(
+    LIKE FCT_DEVICE_READINGS INCLUDING ALL
+)
+PARTITION BY RANGE (reading_date);
